@@ -1,0 +1,7 @@
+schema-version: v1
+dependencyUpdates:
+  postUpgradeTasks:
+    commands:
+      - 'if ! git diff --quiet HEAD -- '':(glob)**/go.mod''; then'
+      - 'make update_license_file'
+      - 'fi'
